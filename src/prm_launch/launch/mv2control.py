@@ -25,6 +25,11 @@ def generate_launch_description():
         Node(
             package='pose_estimator',
             executable='PoseEstimatorNode',
+            parameters=[{
+                'cam_barrel_x': 0.0,    # mm, + = camera right of the gimbal
+                'cam_barrel_y': 70.0,   # mm, + = camera below the gimbal
+                'cam_barrel_z': 0.0,    # mm, + = camera forward of the gimbal
+            }],
         ),
         Node(
             package='control_communicator',
